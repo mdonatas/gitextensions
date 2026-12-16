@@ -75,14 +75,14 @@ internal sealed class ConEmuConsoleShellRunner(IShellProvider shellProvider, Con
             return;
         }
 
+        ShellStartInfo shellStartInfo = shellProvider.GetShellStartInfo(AppSettings.ConEmuTerminal, workDir);
+
         ConEmuStartInfo startInfo = new()
         {
-            StartupDirectory = workDir,
+            ConsoleProcessCommandLine = shellStartInfo.CommandLine,
+            StartupDirectory = shellStartInfo.StartupDirectory,
             WhenConsoleProcessExits = WhenConsoleProcessExits.CloseConsoleEmulator
         };
-
-        string? shellType = AppSettings.ConEmuTerminal;
-        startInfo.ConsoleProcessCommandLine = shellProvider.GetShellCommandLine(shellType);
 
         if (!string.IsNullOrEmpty(AppSettings.GitCommandValue))
         {

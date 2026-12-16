@@ -11,16 +11,16 @@ public class ShellProvider : IShellProvider
 
     public IShellDescriptor GetShell(string? name) => Shells.FirstOrDefault(s => s.Name == name) ?? DefaultShell;
 
-    public string GetShellCommandLine(string? shellType)
+    public ShellStartInfo GetShellStartInfo(string? shellType, string workDir)
     {
         IShellDescriptor shell = GetShell(shellType);
 
         if (!shell.HasExecutable || shell.ExecutableCommandLine is null)
         {
             // Fallback to default if ExecutableCommandLine is not set
-            return ConEmuConstants.DefaultConsoleCommandLine;
+            return new ShellStartInfo(ConEmuConstants.DefaultConsoleCommandLine, workDir);
         }
 
-        return shell.ExecutableCommandLine;
+        return shell.GetStartInfo(workDir);
     }
 }

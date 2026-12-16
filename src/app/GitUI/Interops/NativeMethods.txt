@@ -34,6 +34,9 @@ VIRTUAL_KEY
 WINDOW_STYLE
 WINDOW_EX_STYLE
 
+// mpr - Mapped network drives
+WNetGetConnection
+
 // comctl32 - Tooltip notifications
 NMHDR
 TTN_POP

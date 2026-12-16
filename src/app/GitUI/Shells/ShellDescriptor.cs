@@ -22,4 +22,7 @@ public abstract class ShellDescriptor : IShellDescriptor
 
     /// <inheritdoc/>
     public abstract string GetChangeDirCommand(string path);
+
+    /// <inheritdoc/>
+    public virtual ShellStartInfo GetStartInfo(string workDir) => new(ExecutableCommandLine ?? ExecutableName, workDir);
 }

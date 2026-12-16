@@ -38,4 +38,10 @@ public interface IShellDescriptor
     /// <param name="path">The working directory path.</param>
     /// <returns>The chdir command.</returns>
     public string GetChangeDirCommand(string path);
+
+    /// <summary>
+    ///  Gets the command line and the directory for starting the shell in the working directory.
+    /// </summary>
+    /// <param name="workDir">The working directory path.</param>
+    public ShellStartInfo GetStartInfo(string workDir);
 }

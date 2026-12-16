@@ -19,9 +19,10 @@ public interface IShellProvider
     IShellDescriptor GetShell(string? name);
 
     /// <summary>
-    ///  Gets the command line string for the specified shell type.
+    ///  Gets the command line and the directory for starting the specified shell type in the working directory.
     /// </summary>
     /// <param name="shellType">The name of the shell type.</param>
-    /// <returns>The command line string for the shell, or the default console command line as fallback.</returns>
-    string GetShellCommandLine(string? shellType);
+    /// <param name="workDir">The working directory path.</param>
+    /// <returns>The start info for the shell, or for the default console command line as fallback.</returns>
+    ShellStartInfo GetShellStartInfo(string? shellType, string workDir);
 }
